@@ -1,0 +1,26 @@
+[Unit]
+Description=Dobby Hooks webhook intake service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/.openclaw/workspace/projects/dobby-hooks
+EnvironmentFile=/etc/dobby-hooks/dobby-hooks.env
+ExecStart=/root/.bun/bin/bun run src/index.ts
+Restart=always
+RestartSec=5
+TimeoutStopSec=20
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/root/.openclaw/workspace/projects/dobby-hooks
+StateDirectory=dobby-hooks
+LogsDirectory=dobby-hooks
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

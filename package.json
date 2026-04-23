@@ -1,0 +1,13 @@
+{
+  "name": "dobby-hooks",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun run --watch src/index.ts",
+    "start": "bun run src/index.ts",
+    "check": "bun run --smol src/index.ts --check-config",
+    "test": "bun test",
+    "events:pending": "bun run scripts/pending-events.ts"
+  }
+}
